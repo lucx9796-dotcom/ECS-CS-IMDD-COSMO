@@ -161,7 +161,7 @@ public final class HardcoreSeason {
     /** Cabeça do jogador, marcada com o uuid dele (é isso que revive). */
     public static ItemStack makeHead(String name, UUID id) {
         String safe = name.replace("\"", "").replace("\\", "");
-        ItemStack s = RelicRegistry.parseSpec("player_head[profile=\"" + safe + "\",custom_data={" + HEAD_KEY + ":\"" + id + "\"},"
+        ItemStack s = RelicRegistry.parseSpec("player_head[profile=\"" + safe + "\",custom_data={" + HEAD_KEY + ":\"" + id + "\"},unbreakable={},tooltip_display={hidden_components:[unbreakable]},"
                 + "custom_name=[\"\",{\"text\":\"Cabeça de " + safe + "\",\"bold\":true,\"italic\":false,\"color\":\"#a12eff\"}]]");
         if (s.isEmpty()) {   // garantia se o parser falhar
             s = new ItemStack(Items.PLAYER_HEAD);
@@ -185,7 +185,7 @@ public final class HardcoreSeason {
         ItemEntity e = new ItemEntity(level, victim.getX(), victim.getY() + 0.5, victim.getZ(), makeHead(victim.getName().getString(), victim.getUUID()));
         e.setPickUpDelay(20);
         e.setUnlimitedLifetime();   // não some com o tempo
-        e.setInvulnerable(true);    // não queima nem explode
+        // não queima nem explode: a cabeça é unbreakable e o ItemEntityMixin bloqueia o dano nesses itens
         e.setGlowingTag(true);      // fácil de achar
         level.addFreshEntity(e);
     }

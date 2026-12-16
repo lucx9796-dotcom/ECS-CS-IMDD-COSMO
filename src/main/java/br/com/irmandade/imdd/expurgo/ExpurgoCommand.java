@@ -121,8 +121,8 @@ public final class ExpurgoCommand {
                                         .suggests((c, b) -> SharedSuggestionProvider.suggest(
                                                 c.getSource().getServer().getPlayerList().getPlayers().stream().map(p -> p.getName().getString()).toList(), b))
                                         .executes(ctx -> {
-                                            String name = StringArgumentType.getString(ctx, "jogador");
-                                            ServerPlayer p = ctx.getSource().getServer().getPlayerList().getPlayerByName(name);
+                                            String nome = StringArgumentType.getString(ctx, "jogador");
+                                            ServerPlayer p = ctx.getSource().getServer().getPlayerList().getPlayerByName(nome);
                                             if (p == null) {
                                                 ctx.getSource().sendFailure(txt("O jogador precisa estar online para ser adicionado."));
                                                 return 0;
@@ -139,12 +139,12 @@ public final class ExpurgoCommand {
                                 .then(Commands.argument("jogador", StringArgumentType.word())
                                         .suggests((c, b) -> SharedSuggestionProvider.suggest(Expurgo.activators().values(), b))
                                         .executes(ctx -> {
-                                            String name = StringArgumentType.getString(ctx, "jogador");
-                                            if (!Expurgo.removeActivator(name)) {
-                                                ctx.getSource().sendFailure(txt(name + " não está na lista."));
+                                            String nome = StringArgumentType.getString(ctx, "jogador");
+                                            if (!Expurgo.removeActivator(nome)) {
+                                                ctx.getSource().sendFailure(txt(nome + " não está na lista."));
                                                 return 0;
                                             }
-                                            ctx.getSource().sendSuccess(() -> txt(name + " pode ativar o Dia do Expurgo de novo."), true);
+                                            ctx.getSource().sendSuccess(() -> txt(nome + " pode ativar o Dia do Expurgo de novo."), true);
                                             return 1;
                                         }))))
                 .then(Commands.literal("parar").executes(stop))
